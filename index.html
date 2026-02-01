@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Proposal 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive;
+      background: linear-gradient(to bottom, #ffb6c1, #ffe6f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 25px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    /* Main box */
+    .box {
+      position: relative;
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 420px;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: crimson;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 20px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    #yes {
+      background: red;
+      color: white;
+    }
+
+    #no {
+      background: gray;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      font-size: 1.7rem;
+      color: darkred;
+      margin-top: 20px;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: gold;
+      animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎶 Romantic Music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Proposal Box -->
+  <div class="box">
+    <h1>Will you be my Valentine Pumpkin? 💘</h1>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    let hoverCount = 0;
+    const maxHovers = 10;
+
+    // Initial No button position
+    noBtn.style.left = "220px";
+    noBtn.style.top = "160px";
+
+    // Floating Hearts Generator ❤️
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+
+    // 🎉 Confetti Blast
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = 
+          ["red", "yellow", "pink", "purple", "blue"][Math.floor(Math.random()*5)];
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    // 💖 Final Message
+    function showLoveMessage() {
+      message.innerHTML = "Yayyyy 😍❤️ I knew you will be my Valentine 🎃";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+      launchConfetti();
+    }
+
+    // No Button escapes first 10 hovers
+    function moveNoButton() {
+      if (hoverCount < maxHovers) {
+        hoverCount++;
+
+        let x = Math.random() * 250;
+        let y = Math.random() * 150;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    }
+
+    // Hover Event
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // Clicking No after hovers triggers Yes message
+    noBtn.addEventListener("click", () => {
+      if (hoverCount >= maxHovers) {
+        showLoveMessage();
+      }
+    });
+
+    // Clicking Yes anytime works
+    yesBtn.addEventListener("click", showLoveMessage);
+
+  </script>
+
+</body>
+</html>
